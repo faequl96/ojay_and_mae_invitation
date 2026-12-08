@@ -2105,28 +2105,26 @@ class _GuestMessageDialogState() extends State<_GuestMessageDialog> {
             style: GothicTheme.sans(size: 10.5, color: Colors.white54),
           ),
           const SizedBox(height: 28),
-          Row(
-            mainAxisAlignment: .end,
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: .end,
+            crossAxisAlignment: .center,
             children: [
               ValueListenableBuilder<bool>(
                 valueListenable: _isCustomSaved,
                 builder: (context, isCustom, _) {
                   if (!isCustom) return const SizedBox.shrink();
-                  return Row(
-                    children: [
-                      TextButton(
-                        onPressed: _resetToTemplate,
-                        child: Text(
-                          'Reset Template',
-                          style: GothicTheme.sans(
-                            size: 12,
-                            color: _DashboardPalette.amber,
-                            weight: .w600,
-                          ),
-                        ),
+                  return TextButton(
+                    onPressed: _resetToTemplate,
+                    child: Text(
+                      'Reset Template',
+                      style: GothicTheme.sans(
+                        size: 12,
+                        color: _DashboardPalette.amber,
+                        weight: .w600,
                       ),
-                      const SizedBox(width: 8),
-                    ],
+                    ),
                   );
                 },
               ),
@@ -2139,7 +2137,6 @@ class _GuestMessageDialogState() extends State<_GuestMessageDialog> {
                 icon: const Icon(Icons.copy_rounded, size: 14),
                 label: Text('Salin', style: GothicTheme.sans(size: 12, weight: .w600)),
               ),
-              const SizedBox(width: 8),
               OutlinedButton(
                 onPressed: _saveMessage,
                 style: OutlinedButton.styleFrom(

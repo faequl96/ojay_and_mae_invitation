@@ -1127,6 +1127,7 @@ END:VCARD
         await tester.tap(find.text('Pesan: Citra Lestari'));
         await tester.pump();
         expect(store.templateText, 'Halo {nama}, yuk sempatkan hadir via {link} ya!');
+        expect(tester.takeException(), isNull);
 
         // Switch back to guests tab and Reset Template -> removes badge and derived item.
         await tester.tap(find.text('Daftar Tamu (1)'));
@@ -1146,6 +1147,7 @@ END:VCARD
         await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text('Tutup')));
         await tester.pumpAndSettle();
         expect(find.text('Pesan Khusus'), findsNothing);
+        expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Template Pesan'));
         await tester.pumpAndSettle();

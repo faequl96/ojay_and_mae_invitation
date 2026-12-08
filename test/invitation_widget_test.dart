@@ -460,4 +460,42 @@ void main() {
       '13 Nov 2026, 11:30',
     );
   });
+
+  testWidgets('Google Maps buttons in event section trigger respective locations', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const OjayMaeWeddingApp(recipientName: 'Budi'));
+    await tester.pump();
+
+    await tester.tap(find.text('Buka Undangan'));
+    await _pumpFrames(tester, steps: 15, stepMs: 100);
+
+    await tester.scrollUntilVisible(
+      find.text('TEMPAT PARKIR MOBIL'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -40));
+    await _pumpFrames(tester, steps: 20, stepMs: 100);
+
+    final mapsButtons = find.text('Google Maps');
+    expect(mapsButtons, findsNWidgets(2));
+
+    await _centerOnScreen(tester, mapsButtons.at(0));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -20));
+    await _pumpFrames(tester, steps: 20, stepMs: 100);
+    await tester.tap(mapsButtons.at(0));
+    await tester.pump();
+    expect(find.text('Membuka lokasi: Kediaman Mempelai Wanita'), findsOneWidget);
+
+    await _centerOnScreen(tester, mapsButtons.at(1));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -20));
+    await _pumpFrames(tester, steps: 20, stepMs: 100);
+    await tester.tap(mapsButtons.at(1));
+    await _pumpFrames(tester, steps: 5, stepMs: 100);
+    expect(find.text('Membuka lokasi: Tempat Parkir Mobil'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

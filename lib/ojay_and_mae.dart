@@ -889,13 +889,20 @@ class const _BrideGroomBlock({
 // SECTION 3: ACARA PERNIKAHAN
 // ============================================================================
 class const _EventSection() extends StatelessWidget {
-  void _openMaps(BuildContext context, String label) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: GothicTheme.white,
-        content: Text('Membuka lokasi: $label', style: GothicTheme.snackbarBold),
-      ),
-    );
+  static const String _brideResidenceMapsUrl = 'https://maps.app.goo.gl/6E281aKvj93bp4AAA';
+  static const String _carParkingMapsUrl = 'https://maps.app.goo.gl/2p4r6FAgh8WDQeiTA';
+
+  void _openMaps(BuildContext context, {required String label, required String url}) {
+    // Buka URL secara sinkron di dalam event tap agar tidak diblokir popup blocker browser.
+    WebInterop.openExternalUrl(url);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          backgroundColor: GothicTheme.white,
+          content: Text('Membuka lokasi: $label', style: GothicTheme.snackbarBold),
+        ),
+      );
   }
 
   @override
@@ -945,8 +952,6 @@ class const _EventSection() extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text('09:00 WIB sd Selesai', textAlign: .center, style: GothicTheme.sans(size: 15)),
                 const SizedBox(height: 12),
-                const Icon(Icons.location_pin, color: GothicTheme.white, size: 52),
-                const SizedBox(height: 8),
                 Text(
                   'KUA BENDA',
                   textAlign: .center,
@@ -958,22 +963,25 @@ class const _EventSection() extends StatelessWidget {
                   textAlign: .center,
                   style: GothicTheme.sans(size: 12, color: GothicTheme.textGrey),
                 ),
-                const SizedBox(height: 8),
-                _WhitePillButton(
-                  icon: Icons.location_on,
-                  label: 'Google Maps',
-                  onTap: () => _openMaps(context, 'KUA Benda'),
-                ),
               ],
             ),
           ),
           const SizedBox(height: 36),
+          const ScrollReveal(
+            delay: Duration(milliseconds: 350),
+            child: Column(
+              children: [
+                Icon(Icons.location_pin, color: GothicTheme.white, size: 52),
+                SizedBox(height: 16),
+                Text('Acara Tasyakuran', textAlign: .center, style: GothicTheme.script30),
+                SizedBox(height: 6),
+              ],
+            ),
+          ),
           ScrollReveal(
             delay: const Duration(milliseconds: 350),
             child: Column(
               children: [
-                const Text('Acara Tasyakuran', textAlign: .center, style: GothicTheme.script30),
-                const SizedBox(height: 6),
                 Text(
                   'Kediaman Mempelai Wanita',
                   textAlign: .center,
@@ -989,7 +997,34 @@ class const _EventSection() extends StatelessWidget {
                 _WhitePillButton(
                   icon: Icons.location_on,
                   label: 'Google Maps',
-                  onTap: () => _openMaps(context, 'Kediaman Mempelai Wanita'),
+                  onTap: () => _openMaps(
+                    context,
+                    label: 'Kediaman Mempelai Wanita',
+                    url: _brideResidenceMapsUrl,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 36),
+          ScrollReveal(
+            delay: const Duration(milliseconds: 350),
+            child: Column(
+              children: [
+                Text(
+                  'TEMPAT PARKIR MOBIL',
+                  textAlign: .center,
+                  style: GothicTheme.sans(size: 18, weight: .bold),
+                ),
+                const SizedBox(height: 8),
+                _WhitePillButton(
+                  icon: Icons.location_on,
+                  label: 'Google Maps',
+                  onTap: () => _openMaps(
+                    context,
+                    label: 'Tempat Parkir Mobil',
+                    url: _carParkingMapsUrl,
+                  ),
                 ),
               ],
             ),
