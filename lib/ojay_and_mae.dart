@@ -945,6 +945,12 @@ class const _EventSection() extends StatelessWidget {
                 const Text('Akad Nikah', textAlign: .center, style: GothicTheme.script32),
                 const SizedBox(height: 6),
                 Text(
+                  'KUA KECAMATAN BENDA',
+                  textAlign: .center,
+                  style: GothicTheme.sans(size: 18.5, weight: .bold),
+                ),
+                // const SizedBox(height: 6),
+                Text(
                   'SABTU, 19 DESEMBER 2026',
                   textAlign: .center,
                   style: GothicTheme.sans(size: 18, weight: .bold),
@@ -954,12 +960,6 @@ class const _EventSection() extends StatelessWidget {
                   '09:00 WIB sd 10:00 WIB',
                   textAlign: .center,
                   style: GothicTheme.sans(size: 15),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'KUA KECAMATAN BENDA',
-                  textAlign: .center,
-                  style: GothicTheme.sans(size: 14, weight: .bold),
                 ),
               ],
             ),
