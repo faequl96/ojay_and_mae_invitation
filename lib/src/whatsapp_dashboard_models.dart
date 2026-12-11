@@ -22,7 +22,7 @@ enum GuestFilterMode(final String label) {
   all('Semua'),
   pending('Belum Dikirim'),
   sent('Terkirim'),
-  rsvpSubmitted('Sudah RSVP');
+  rsvpSubmitted('Sudah RSVP'),
 }
 
 /// Entitas tamu undangan untuk pengiriman link via WhatsApp gratis.
@@ -93,8 +93,7 @@ final class const GuestInvitation({
     final normalizedPhone = WhatsAppInvitationHelper.normalizePhone(rawPhone);
     final category = (raw['category'] as String?)?.trim();
     final note = (raw['note'] as String?)?.trim() ?? '';
-    final rawCustomMessage =
-        (raw['customMessage'] as String?) ?? (raw['message'] as String?) ?? '';
+    final rawCustomMessage = (raw['customMessage'] as String?) ?? (raw['message'] as String?) ?? '';
     final customMessage = rawCustomMessage.trim();
     final status = GuestSendStatus.fromWire(raw['sendStatus'] as String?);
     final rawCount = raw['sentCount'];
@@ -252,7 +251,7 @@ abstract final class WhatsAppInvitationHelper._() {
           'untuk menghadiri acara pernikahan kami:\n\n'
           '*Achmad Fauzi (Ojay) & Fitri Anggraini (Mae)*\n'
           'Sabtu, 19 Desember 2026\n'
-          'Pukul 09.00 WIB s/d Selesai\n\n'
+          'Pukul 09.00 WIB s/d 15:00 WIB\n\n'
           'Berikut tautan undangan digital kami untuk informasi lokasi & konfirmasi kehadiran:\n'
           '{link}\n\n'
           'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i '
@@ -268,7 +267,7 @@ abstract final class WhatsAppInvitationHelper._() {
           'Halo *{nama}*!\n\n'
           'Kami mau berbagi kabar bahagia nih. InsyaAllah kami akan menikah pada:\n'
           'Hari/Tgl: *Sabtu, 19 Desember 2026*\n'
-          'Waktu: *09.00 WIB s/d Selesai*\n\n'
+          'Waktu: *09.00 WIB s/d 15:00 WIB*\n\n'
           'Yuk buka undangan online kami di link berikut:\n'
           '{link}\n\n'
           'Jangan lupa isi konfirmasi kehadiran (RSVP) dan kirim doa restu di undangannya ya. '
@@ -369,10 +368,7 @@ abstract final class WhatsAppInvitationHelper._() {
       'picked' => ContactPickResult(
         status: .picked,
         contacts: [
-          ContactCandidate(
-            name: res.name.trim(),
-            phones: normalizeUniquePhones(res.phones),
-          ),
+          ContactCandidate(name: res.name.trim(), phones: normalizeUniquePhones(res.phones)),
         ],
       ),
       _ => const ContactPickResult(status: .failed),
@@ -711,7 +707,10 @@ abstract final class WhatsAppInvitationHelper._() {
     var replaced = _replaceMatchesOutsideRanges(text, boldPattern, '*{nama}*', protected);
     if (replaced != text) return replaced;
 
-    final exactPattern = RegExp(r'(?<![\p{L}\p{N}])' + escaped + r'(?![\p{L}\p{N}])', unicode: true);
+    final exactPattern = RegExp(
+      r'(?<![\p{L}\p{N}])' + escaped + r'(?![\p{L}\p{N}])',
+      unicode: true,
+    );
     replaced = _replaceMatchesOutsideRanges(text, exactPattern, '{nama}', protected);
     if (replaced != text) return replaced;
 
@@ -810,9 +809,7 @@ abstract final class WhatsAppInvitationHelper._() {
     required List<GuestInvitation> guests,
     required String baseUrl,
   }) {
-    final seenBodies = <String>{
-      for (final preset in presets) _normalizeMessageText(preset.body),
-    };
+    final seenBodies = <String>{for (final preset in presets) _normalizeMessageText(preset.body)};
     final derived = <WhatsAppTemplatePreset>[];
 
     for (final guest in guests) {
@@ -883,8 +880,9 @@ abstract final class WhatsAppInvitationHelper._() {
 
       var rawName = nameCol < cols.length ? cols[nameCol].trim() : '';
       var rawPhone = (phoneCol >= 0 && phoneCol < cols.length) ? cols[phoneCol].trim() : '';
-      final rawCategory =
-          (categoryCol >= 0 && categoryCol < cols.length) ? cols[categoryCol].trim() : '';
+      final rawCategory = (categoryCol >= 0 && categoryCol < cols.length)
+          ? cols[categoryCol].trim()
+          : '';
 
       // Jika user menempel CSV `08123456789, Budi Santoso`, tukar otomatis.
       if (!hasHeaderMapping &&
@@ -982,7 +980,17 @@ abstract final class WhatsAppInvitationHelper._() {
   static bool _looksLikeHeaderRow(List<String> cols) {
     if (cols.isEmpty) return false;
     const nameHeaders = {'nama', 'name', 'nama tamu', 'tamu', 'guest', 'penerima'};
-    const phoneHeaders = {'no', 'nomor', 'no wa', 'wa', 'whatsapp', 'hp', 'no hp', 'telepon', 'phone'};
+    const phoneHeaders = {
+      'no',
+      'nomor',
+      'no wa',
+      'wa',
+      'whatsapp',
+      'hp',
+      'no hp',
+      'telepon',
+      'phone',
+    };
     if (cols.any((c) => nameHeaders.contains(c.trim().toLowerCase()))) return true;
     final first = cols[0].toLowerCase();
     final second = cols.length > 1 ? cols[1].toLowerCase() : '';
@@ -1004,7 +1012,9 @@ abstract final class WhatsAppInvitationHelper._() {
     required Map<String, GuestRsvpSnapshot> rsvpByRecipient,
   }) {
     final buf = StringBuffer('\uFEFF')
-      ..writeln('Nama Tamu,Nomor WhatsApp,Kategori,Status Kirim,Waktu Kirim,Link Undangan,Status RSVP');
+      ..writeln(
+        'Nama Tamu,Nomor WhatsApp,Kategori,Status Kirim,Waktu Kirim,Link Undangan,Status RSVP',
+      );
 
     for (final guest in guests) {
       final link = buildInvitationLink(baseUrl: baseUrl, guestName: guest.name);
@@ -1109,10 +1119,7 @@ abstract final class WhatsAppInvitationHelper._() {
     if (hasCache && delta > 0 && delta <= maxDeltaRsvpDocs) {
       return (action: .fetchDelta, fetchLimit: math.min(delta + 2, maxDeltaRsvpDocs + 2));
     }
-    return (
-      action: .fetchFull,
-      fetchLimit: math.min(remoteTotalCount, maxColdStartRsvpDocs),
-    );
+    return (action: .fetchFull, fetchLimit: math.min(remoteTotalCount, maxColdStartRsvpDocs));
   }
 
   static String serializeRsvpCache(RsvpSummarySnapshot summary, DateTime checkedAt) {
@@ -1283,10 +1290,11 @@ final class GuestDashboardStore({String? baseUrl}) extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<WhatsAppTemplatePreset> get availableTemplatePresets => List<WhatsAppTemplatePreset>.unmodifiable([
-    ...WhatsAppInvitationHelper.presets,
-    ...WhatsAppInvitationHelper.buildGuestDerivedTemplates(guests: _guests, baseUrl: baseUrl),
-  ]);
+  List<WhatsAppTemplatePreset> get availableTemplatePresets =>
+      List<WhatsAppTemplatePreset>.unmodifiable([
+        ...WhatsAppInvitationHelper.presets,
+        ...WhatsAppInvitationHelper.buildGuestDerivedTemplates(guests: _guests, baseUrl: baseUrl),
+      ]);
 
   String buildLinkForGuest(GuestInvitation guest) =>
       WhatsAppInvitationHelper.buildInvitationLink(baseUrl: baseUrl, guestName: guest.name);
@@ -1316,10 +1324,7 @@ final class GuestDashboardStore({String? baseUrl}) extends ChangeNotifier {
 
   Uri buildWhatsAppUriForGuest(GuestInvitation guest, {String? customMessage}) {
     final text = customMessage ?? buildMessageForGuest(guest);
-    return WhatsAppInvitationHelper.buildWhatsAppUri(
-      normalizedPhone: guest.phone,
-      message: text,
-    );
+    return WhatsAppInvitationHelper.buildWhatsAppUri(normalizedPhone: guest.phone, message: text);
   }
 
   GuestInvitation addGuest({
@@ -1483,10 +1488,7 @@ final class GuestDashboardStore({String? baseUrl}) extends ChangeNotifier {
     final trimmed = message.trim();
     _guests = List<GuestInvitation>.unmodifiable([
       for (final g in _guests)
-        if (g.id == id)
-          _applyMessageUpdate(g, trimmed)
-        else
-          g,
+        if (g.id == id) _applyMessageUpdate(g, trimmed) else g,
     ]);
     _commitAndNotify();
   }
@@ -1519,10 +1521,7 @@ final class GuestDashboardStore({String? baseUrl}) extends ChangeNotifier {
     final now = DateTime.now();
     _guests = List<GuestInvitation>.unmodifiable([
       for (final g in _guests)
-        if (g.id == id)
-          _markGuestSent(g, now, sentMessage)
-        else
-          g,
+        if (g.id == id) _markGuestSent(g, now, sentMessage) else g,
     ]);
     _commitAndNotify();
   }
@@ -1787,10 +1786,7 @@ final class GuestDashboardStore({String? baseUrl}) extends ChangeNotifier {
         return;
       }
 
-      final snap = await col
-          .orderBy('createdAt', descending: true)
-          .limit(plan.fetchLimit)
-          .get();
+      final snap = await col.orderBy('createdAt', descending: true).limit(plan.fetchLimit).get();
       if (_disposed) return;
 
       final byRecipient = plan.action == .fetchDelta

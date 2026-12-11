@@ -949,32 +949,42 @@ class const _EventSection() extends StatelessWidget {
                   textAlign: .center,
                   style: GothicTheme.sans(size: 18, weight: .bold),
                 ),
-                const SizedBox(height: 6),
-                Text('09:00 WIB sd Selesai', textAlign: .center, style: GothicTheme.sans(size: 15)),
-                const SizedBox(height: 12),
+                // const SizedBox(height: 6),
                 Text(
-                  'KUA BENDA',
+                  '09:00 WIB sd 10:00 WIB',
+                  textAlign: .center,
+                  style: GothicTheme.sans(size: 15),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'KUA KECAMATAN BENDA',
                   textAlign: .center,
                   style: GothicTheme.sans(size: 14, weight: .bold),
-                ),
-                Text(
-                  'Jl. Adi Sucipto No.18, RT.001/RW.009,\n'
-                  'Belendung, Kec. Benda, Kota Tangerang, Banten 15123',
-                  textAlign: .center,
-                  style: GothicTheme.sans(size: 12, color: GothicTheme.textGrey),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 36),
-          const ScrollReveal(
-            delay: Duration(milliseconds: 350),
+          ScrollReveal(
+            delay: const Duration(milliseconds: 350),
             child: Column(
               children: [
-                Icon(Icons.location_pin, color: GothicTheme.white, size: 52),
-                SizedBox(height: 16),
-                Text('Acara Tasyakuran', textAlign: .center, style: GothicTheme.script30),
-                SizedBox(height: 6),
+                const Icon(Icons.location_pin, color: GothicTheme.white, size: 52),
+                const SizedBox(height: 16),
+                const Text('Acara Tasyakuran', textAlign: .center, style: GothicTheme.script30),
+                const SizedBox(height: 6),
+                Text(
+                  'SABTU, 19 DESEMBER 2026',
+                  textAlign: .center,
+                  style: GothicTheme.sans(size: 18, weight: .bold),
+                ),
+                // const SizedBox(height: 6),
+                Text(
+                  '10:00 WIB sd 15:00 WIB',
+                  textAlign: .center,
+                  style: GothicTheme.sans(size: 15),
+                ),
+                const SizedBox(height: 6),
               ],
             ),
           ),
@@ -1020,11 +1030,8 @@ class const _EventSection() extends StatelessWidget {
                 _WhitePillButton(
                   icon: Icons.location_on,
                   label: 'Google Maps',
-                  onTap: () => _openMaps(
-                    context,
-                    label: 'Tempat Parkir Mobil',
-                    url: _carParkingMapsUrl,
-                  ),
+                  onTap: () =>
+                      _openMaps(context, label: 'Tempat Parkir Mobil', url: _carParkingMapsUrl),
                 ),
               ],
             ),
