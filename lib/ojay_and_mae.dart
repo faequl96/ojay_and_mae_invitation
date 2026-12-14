@@ -889,7 +889,7 @@ class const _BrideGroomBlock({
 // SECTION 3: ACARA PERNIKAHAN
 // ============================================================================
 class const _EventSection() extends StatelessWidget {
-  static const String _brideResidenceMapsUrl = 'https://maps.app.goo.gl/6E281aKvj93bp4AAA';
+  static const String _brideResidenceMapsUrl = 'https://goo.gl/maps/Ctvbr6K15cmZ6XBr5';
   static const String _carParkingMapsUrl = 'https://maps.app.goo.gl/2p4r6FAgh8WDQeiTA';
 
   void _openMaps(BuildContext context, {required String label, required String url}) {
